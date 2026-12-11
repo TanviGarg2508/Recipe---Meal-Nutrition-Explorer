@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe & Meal Nutrition Explorer</title>
+<meta name="description" content="Recipe and meal nutrition explorer: search dishes, filter by category and diet, and scale ingredients by servings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Popup: asks the food preference before showing dishes -->
+<div id="welcome">
+  <div class="box">
+    <h2>What do you eat?</h2>
+    <p>We’ll show only the dishes that suit you. You can change this later.</p>
+    <button data-pref="veg">🥦 Vegetarian only</button>
+    <button data-pref="nonveg">🍗 Non-vegetarian only</button>
+    <button data-pref="both">🍽️ Show both</button>
+  </div>
+</div>
+
+<!-- Cooking animation shown after the veg / non-veg choice -->
+<div id="cooking" aria-hidden="true">
+  <div class="scene">
+    <div class="steam"><i></i><i></i><i></i></div>
+    <div id="bits"></div>
+    <svg viewBox="0 0 260 120"><rect x="0" y="62" width="80" height="12" rx="6" fill="#8a5a2b"/><path d="M70 60h158a8 8 0 0 1 8 8c0 24-20 40-52 40H114c-32 0-52-16-52-40a8 8 0 0 1 8-8z" fill="#2b2b2b"/><path d="M78 70h146" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/></svg>
+  </div>
+  <h2>Firing up the kitchen…</h2>
+  <p id="cookSub"></p>
+</div>
+
+<header><div class="wrap">
+  <h1>🌿 Recipe &amp; Meal Nutrition Explorer</h1>
+  <p>Find a dish, check its nutrition, and scale the ingredients to your servings.</p>
+  <div id="prefInfo"><span id="prefText"></span><button id="changePref">Change</button></div>
+</div></header>
+
+<section class="controls"><div class="wrap">
+  <div class="row">
+    <input id="search" type="search" placeholder="Search dishes or ingredients…" aria-label="Search dishes">
+    <select id="sort" aria-label="Sort by calories">
+      <option value="none">Sort: default</option>
+      <option value="asc">Calories: low to high</option>
+      <option value="desc">Calories: high to low</option>
+    </select>
+  </div>
+  <div class="row" id="catChips"><span class="label">Category</span></div>
+  <div class="row" id="dietChips"><span class="label">Diet</span></div>
+  <div class="row">
+    <span class="label">Max kcal</span>
+    <input id="calRange" type="range" min="150" max="500" step="10" value="500" aria-label="Maximum calories">
+    <output id="calOut">500</output>
+    <button class="chip" id="savedBtn">♥ Saved</button>
+    <button class="chip" id="surprise">🎲 Surprise me</button>
+    <button class="chip" id="reset">Reset</button>
+  </div>
+</div></section>
+
+<main><div class="wrap">
+  <p id="count"></p>
+  <div id="grid"></div>
+</div></main>
+
+<script src="script.js"></script>
+</body>
+</html>

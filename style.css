@@ -1,0 +1,119 @@
+/* ---------- 1. THEME COLOURS (Fresh & Healthy) ---------- */
+:root{
+  --leaf:#2F6B3A; --leaf-dark:#1F4A28; --sage:#EAF2E3; --paper:#FBFDF8;
+  --lime:#B7D86B; --gold:#C9A24B; --tomato:#D9482B; --ink:#1E2B20; --card:#FFFFFF; --line:#D5E3CB;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--sage:#1B2A1D;--paper:#121B14;--ink:#E6F0DF;--card:#1C2A1F;--line:#2F4733;--leaf:#8CC572;--leaf-dark:#2F6B3A}
+}
+:root[data-theme="dark"]{--sage:#1B2A1D;--paper:#121B14;--ink:#E6F0DF;--card:#1C2A1F;--line:#2F4733;--leaf:#8CC572;--leaf-dark:#2F6B3A}
+
+/* ---------- 2. BASE ---------- */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.5}
+h1,h2{font-family:"Fraunces",Georgia,serif;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* ---------- 3. HEADER ---------- */
+header{background:linear-gradient(135deg,#143820,#2F6B3A 60%,#1F4A28);color:#F3FAEC;padding:46px 20px 40px;border-bottom:3px solid var(--gold);
+  background-image:radial-gradient(circle at 12px 12px,rgba(201,162,75,.18) 2px,transparent 3px),linear-gradient(135deg,#143820,#2F6B3A 60%,#1F4A28);background-size:28px 28px,auto}
+.wrap{max-width:1100px;margin:0 auto}
+header h1{font-size:clamp(1.9rem,5vw,3.1rem);letter-spacing:-.01em}
+header p{margin:6px 0 0;opacity:.85}
+#prefInfo{margin-top:12px;display:inline-flex;gap:10px;align-items:center;font-size:.9rem}
+#prefInfo button{background:transparent;border:1px solid var(--lime);color:var(--lime);border-radius:20px;padding:2px 12px;cursor:pointer}
+#prefInfo button:hover{background:var(--lime);color:var(--leaf-dark)}
+
+/* ---------- 4. CONTROLS ---------- */
+.controls{background:var(--sage);border-bottom:1px solid var(--line);padding:16px 20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.row:last-child{margin-bottom:0}
+#search{flex:1 1 240px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+#search:focus{border-color:var(--leaf)}
+select{padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:5px 14px;cursor:pointer;transition:transform .15s,background .15s}
+.chip:hover{transform:translateY(-2px);border-color:var(--leaf)}
+.chip.active{background:var(--leaf);border-color:var(--leaf);color:#fff}
+:root:not([data-theme="light"]) .chip.active{color:#10200f}
+.label{font-weight:700;font-size:.9rem;min-width:70px}
+
+/* ---------- 5. CARDS ---------- */
+main{padding:22px 20px 50px}
+#count{margin:0 0 14px;font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;
+  transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-5px);border-color:var(--leaf);box-shadow:0 10px 22px rgba(47,107,58,.18)}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.icon{font-size:2.4rem;transition:transform .25s}
+.card:hover .icon{transform:rotate(-10deg) scale(1.15)}
+.dot{width:14px;height:14px;border-radius:3px;border:2px solid;display:inline-block;position:relative}
+.dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
+.dot.veg{color:#2E9E4F}.dot.nonveg{color:var(--tomato)}
+.card h2{font-size:1.2rem;margin:6px 0 2px}
+.meta{font-size:.85rem;opacity:.75;margin:0 0 10px;text-transform:capitalize}
+.nutri{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:12px}
+.nutri div{background:var(--sage);border-radius:10px;padding:6px 2px;font-size:.78rem}
+.nutri b{display:block;font-size:1rem;color:var(--leaf)}
+.servings{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600}
+.servings button{width:30px;height:30px;border-radius:50%;border:2px solid var(--leaf);background:transparent;color:var(--leaf);cursor:pointer;font-size:1.1rem;line-height:1;transition:background .15s,color .15s}
+.servings button:hover{background:var(--leaf);color:var(--paper)}
+.servings input{width:54px;text-align:center;padding:5px;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.total{margin:0 0 8px;font-size:.9rem}
+.card ul{margin:0;padding-left:18px;font-size:.92rem}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;background:var(--sage);border-radius:16px}
+
+/* ---------- 5b. PREMIUM FINISH (gold accents, shine, tags) ---------- */
+.controls{background:rgba(234,242,227,.92);backdrop-filter:blur(10px)}
+@media (min-width:900px){.controls{position:sticky;top:0;z-index:5;box-shadow:0 6px 20px rgba(20,56,32,.1)}}
+.chip.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,75,.35)}
+.chip:hover{box-shadow:0 4px 10px rgba(20,56,32,.15)}
+input[type=range]{accent-color:var(--leaf);flex:1 1 160px;max-width:300px}
+output{font-weight:700;min-width:34px}
+.card{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(20,56,32,.06)}
+.card:hover{border-color:var(--gold);box-shadow:0 18px 34px rgba(20,56,32,.22);transform:translateY(-8px)}
+.card::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s}
+.card:hover::after{left:130%}
+.icon{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--sage);box-shadow:inset 0 0 0 2px var(--gold);font-size:2rem}
+.right{display:flex;gap:10px;align-items:center}
+.fav{border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--line);transition:transform .2s,color .2s}
+.fav:hover{transform:scale(1.35);color:var(--tomato)}
+.fav.on{color:var(--tomato)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 10px}
+.tag{font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:20px;background:linear-gradient(135deg,#F6E7B8,#E8CB7A);color:#4a3a0e}
+.nutri div{transition:transform .2s,background .2s}
+.nutri div:hover{transform:scale(1.08);background:var(--lime);color:#1E2B20}
+.card.rise{animation:rise .6s backwards}
+.card.pop{animation:pop 1.2s}
+#grid.pre .card{opacity:0}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes pop{0%,100%{box-shadow:0 0 0 0 rgba(201,162,75,0)}30%{box-shadow:0 0 0 9px rgba(201,162,75,.55)}}
+.box{border:2px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+
+/* Cooking intro: pan tosses food after the veg / non-veg choice */
+#cooking{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:radial-gradient(circle at 50% 40%,#2F6B3A,#0F2A17);color:#F3FAEC;transition:opacity .6s}
+#cooking.show{display:flex}
+#cooking.fade{opacity:0}
+#cooking p{margin:0;opacity:.8}
+.scene{position:relative;width:260px;height:200px;margin-bottom:10px}
+.scene svg{position:absolute;left:0;bottom:0;width:260px;transform-origin:10px 70px;animation:tilt 1.1s ease-in-out infinite}
+.bit{position:absolute;left:var(--x);bottom:62px;font-size:2.2rem;animation:toss 1.1s ease-in-out infinite;animation-delay:var(--d)}
+.steam{position:absolute;left:105px;top:0;display:flex;gap:16px}
+.steam i{width:6px;height:30px;border-radius:6px;background:rgba(255,255,255,.3);animation:steam 1.5s ease-in infinite}
+.steam i:nth-child(2){animation-delay:.4s}.steam i:nth-child(3){animation-delay:.8s}
+@keyframes tilt{0%,100%{transform:rotate(3deg)}35%{transform:rotate(-13deg)}60%{transform:rotate(2deg)}}
+@keyframes toss{0%,25%{transform:translateY(0) rotate(0)}55%{transform:translateY(-100px) rotate(360deg)}85%,100%{transform:translateY(0) rotate(720deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(20px) scaleY(.5)}50%{opacity:1}100%{opacity:0;transform:translateY(-20px) scaleY(1.2)}}
+@media (prefers-reduced-motion: reduce){.scene *,.card.rise{animation:none!important}.card::after{display:none}}
+
+/* ---------- 6. WELCOME POPUP (asks veg / non-veg) ---------- */
+#welcome{position:fixed;inset:0;background:rgba(15,35,20,.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+#welcome.hidden{display:none}
+.box{background:var(--card);border-radius:20px;padding:28px;max-width:420px;text-align:center}
+.box h2{margin-bottom:6px}
+.box button{display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:2px solid var(--leaf);background:transparent;cursor:pointer;font-weight:700;transition:transform .15s,background .15s}
+.box button:hover{background:var(--leaf);color:var(--paper);transform:scale(1.03)}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}.card:hover,.chip:hover{transform:none}}
